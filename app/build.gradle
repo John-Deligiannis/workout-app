@@ -1,0 +1,42 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.overload.app'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.overload.app'
+        minSdk 24
+        targetSdk 35
+        versionCode 1
+        versionName '1.0.0'
+    }
+
+    // One fixed signing key for every build (Android Studio or GitHub), so a new APK
+    // installs over the old one and keeps your data. Keep this repository private.
+    signingConfigs {
+        personal {
+            storeFile file('overload.keystore')
+            storePassword 'overload-local'
+            keyAlias 'overload'
+            keyPassword 'overload-local'
+        }
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.personal
+        }
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.personal
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
